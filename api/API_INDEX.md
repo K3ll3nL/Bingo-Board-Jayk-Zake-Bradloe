@@ -461,21 +461,21 @@
 
 | Function | Location | Notes |
 |---|---|---|
-| `_sandwichIngredients` | `api/_lib/core.js:1839` |  |
-| `_SW` | `api/_lib/core.js:1848` | ── Core mechanics (mirrors sandwichSearch.worker.js) ────────────────────── |
+| `_sandwichIngredients` | `api/_lib/core.js:1846` |  |
+| `_SW` | `api/_lib/core.js:1855` | ── Core mechanics (mirrors sandwichSearch.worker.js) ────────────────────── |
 | `announceBadges` | `api/_lib/core.js:361` | Notification row (notified:true — the toast fires via the badge-awards channel) + realtime broadcast for each badge a user just received. |
 | `announceResolvedBingos` | `api/_routes/approvals.js:53` | approve_submission / reject_submission settle community-first bingos with resolve_bingo_firsts, which can award a hunter OTHER than the one being approved (an e |
 | `approvedCountFor` | `api/_badgeRegistry.js:671` |  |
 | `assertRealImages` | `api/_lib/core.js:89` | Throws a 400-shaped error if any supplied file is not genuinely an image. Call at the top of an upload handler, before anything is written to R2. |
 | `awardBadgesForTrigger` | `api/_lib/core.js:312` | Award any badges the user is newly eligible for given a trigger event. Fire-and-forget safe — never throws to the caller.  How it works:   1. Fetch ALL badges f |
-| `awardPlan` | `api/_lib/badgeEval.js:579` | awardPlan(badgeRow, supabase) → { timing, rows: [{ user_id, month_id? }] } Every user_badges row this badge should have RIGHT NOW, from fresh data: event trigge |
+| `awardPlan` | `api/_lib/badgeEval.js:593` | awardPlan(badgeRow, supabase) → { timing, rows: [{ user_id, month_id? }] } Every user_badges row this badge should have RIGHT NOW, from fresh data: event trigge |
 | `bestWeekByUser` | `api/_routes/stats.js:141` |  |
 | `bonusRowsFrom` | `api/_lib/collectionBonus.js:12` | Collection bonus games: pokemon_master.collection_bonus, a map of collection slug -> [game keys], e.g. { legendary_birds: ['firered_leafgreen'] }. Shared by the |
 | `bonusSimFor` | `api/_routes/badgeBacklog.js:173` | Earn counts for a proposal's bonus tiers (null when it has none). |
 | `broadcastLeaderboardIfQueueEmpty` | `api/_routes/approvals.js:32` | Coalesce leaderboard refreshes across a batch of approvals. A mod clearing a queue of 10 used to fire 10 `leaderboard-changed` broadcasts → 10 client refetch wa |
 | `broadcastNotificationToasts` | `api/_lib/core.js:241` | Fetch, enrich, and broadcast fresh unnotified notifications to a user's toast feed. Also fires to 'award-announcements' if any notification is an award (for oth |
 | `broadcastQueueChanged` | `api/_lib/core.js:234` | The approvals queue changed (submission in, approval/rejection out). - 'mod-approvals' is PRIVATE: only moderators can join it (RLS policy on   realtime.message |
-| `broadcastSSE` | `api/_lib/core.js:558` |  |
+| `broadcastSSE` | `api/_lib/core.js:565` |  |
 | `broadcastUpdate` | `api/_lib/core.js:225` |  |
 | `buildCheckFromDB` | `api/_badgeRegistry.js:689` | ── DB-driven check evaluator ───────────────────────────────────────────────── Used by awardBadgesForTrigger to evaluate badges created via the admin form (whic |
 | `buildConsensus` | `api/_routes/tierList.js:75` | Per-mon plurality across every submission in one mode. Deliberately unchanged from the pre-mode behaviour (all rows, complete or not, first-wins on ties) — unif |
@@ -483,17 +483,17 @@
 | `buildTierUpsets` | `api/_routes/stats.js:82` |  |
 | `buildUniqueCatch` | `api/_routes/stats.js:174` |  |
 | `buildViewerTierFields` | `api/_routes/stats.js:219` | tier_list.viewer_* fields are per-viewer and must never be cached for everyone — a cache hit recomputes just these from one targeted per-user query instead of t |
-| `buildWatchOut` | `api/_lib/core.js:2023` | Types are claimed once per month by the first player to complete them, so a claimed type is out of reach for everyone else and drops off the panel. |
-| `bulkAwardBadge` | `api/_lib/core.js:448` | ── Bulk badge award helper ─────────────────────────────────────────────────── Awards a single badge to multiple users at once, skipping already-earned ones. Re |
-| `bustShinyPokemon` | `api/_lib/core.js:1060` | Called by the Game Manager's PATCH handler after a successful write. |
+| `buildWatchOut` | `api/_lib/core.js:2030` | Types are claimed once per month by the first player to complete them, so a claimed type is out of reach for everyone else and drops off the panel. |
+| `bulkAwardBadge` | `api/_lib/core.js:455` | ── Bulk badge award helper ─────────────────────────────────────────────────── Awards a single badge to multiple users at once, skipping already-earned ones. Re |
+| `bustShinyPokemon` | `api/_lib/core.js:1067` | Called by the Game Manager's PATCH handler after a successful write. |
 | `cacheMonthStats` | `api/_routes/stats.js:278` | Exported so the period-end cron (internal.js) can precompute a just-closed month's stats immediately, off the request path entirely. |
-| `calculateCategoryThresholds` | `api/_lib/core.js:1443` |  |
+| `calculateCategoryThresholds` | `api/_lib/core.js:1450` |  |
 | `canEditBoard` | `api/_routes/jeopardy.js:47` | Tile edits (reroll/swap/lock/shuffle) are scoped to the lobby, not global moderator status — a moderator who never joined this lobby can't edit it. The host alw |
 | `claimKey` | `api/_routes/stats.js:23` | ── "Watch out!" shapes ────────────────────────────────────────────────────── Board positions are 1..25 with a free space at 13 (24 pool mons + centre) — mirror |
 | `collectionProgressFor` | `api/_badgeRegistry.js:147` | The { caught, total } a collection_complete badge reads, either mode. |
 | `computeAccountAgeMonths` | `api/_badgeRegistry.js:264` |  |
 | `computeApprovedContext` | `api/_badgeRegistry.js:36` | ── Approved-trigger context maths (pure) ───────────────────────────────────── The ONE implementation of what "approved" badges count. Used by the live award pa |
-| `computeBadgeRarity` | `api/_lib/core.js:1980` | Compute what percent of users have earned each badge. Returns { percentByBadge: { [badge_id]: number\|null }, totalUsers }. percent is rounded (0 decimals >= 1% |
+| `computeBadgeRarity` | `api/_lib/core.js:1987` | Compute what percent of users have earned each badge. Returns { percentByBadge: { [badge_id]: number\|null }, totalUsers }. percent is rounded (0 decimals >= 1% |
 | `computeBingoContext` | `api/_badgeRegistry.js:283` | Bingo context from a user's bingo_achievements rows (pure; shared with the simulator). Counted as DISTINCT (month_id, base_type) — not a raw row count, and not  |
 | `computeBonusProgress` | `api/_badgeRegistry.js:125` | ── Collection bonus games (pure) ───────────────────────────────────────────── A collection member may name bonus games (pokemon_master.collection_bonus). The b |
 | `computeFirstOfSpecies` | `api/_badgeRegistry.js:177` |  |
@@ -501,118 +501,119 @@
 | `computeMonthStreak` | `api/_badgeRegistry.js:254` | Full calendar months since account creation (pure; shared with the simulator). month_streak: the longest run of consecutive months a user was active in.   activ |
 | `computeWinner` | `api/_routes/jeopardy.js:63` |  |
 | `consensusOrder` | `api/_lib/backlogOrder.js:16` | Backlog consensus order — weighted by how much of the list each mod ranked. N   = open proposals k_m = how many of them mod m has placed      weight w_m = k_m / |
-| `countAt` | `api/_lib/badgeEval.js:557` | Count of hunters a simulation awards at a threshold. The client has a copy (client/src/components/badgeBacklog/sim.js) — keep the two identical. |
-| `countShinyByGameSlug` | `api/_lib/core.js:1084` | Count rows whose `column` (game_slugs or restricted_game_slugs) contains `slug`. Replaces a per-game `count: 'exact', head: true` query -- there are 22 slugs an |
-| `createBadge` | `api/_lib/core.js:1191` | The one way a badges row is created: POST /api/badges and the Backlog's publish both call this. Uploads the art to assets/badges/<key>.png (the path the Replace |
-| `dateAwardRunsAt` | `api/_lib/badgeEval.js:190` | ── Date award ───────────────────────────────────────────────────────────────── The cron awards date D at 04:00Z on D+1 to every user that exists then. |
-| `dateAwardUsers` | `api/_lib/badgeEval.js:193` |  |
-| `deleteR2Images` | `api/_lib/core.js:483` | ── R2 image deletion helper (fire-and-forget safe) ────────────────────────── Deletes one or more R2-hosted proof images. Never throws to the caller. |
+| `countAt` | `api/_lib/badgeEval.js:571` | Count of hunters a simulation awards at a threshold. The client has a copy (client/src/components/badgeBacklog/sim.js) — keep the two identical. |
+| `countShinyByGameSlug` | `api/_lib/core.js:1091` | Count rows whose `column` (game_slugs or restricted_game_slugs) contains `slug`. Replaces a per-game `count: 'exact', head: true` query -- there are 22 slugs an |
+| `createBadge` | `api/_lib/core.js:1198` | The one way a badges row is created: POST /api/badges and the Backlog's publish both call this. Uploads the art to assets/badges/<key>.png (the path the Replace |
+| `dateAwardRunsAt` | `api/_lib/badgeEval.js:204` | ── Date award ───────────────────────────────────────────────────────────────── The cron awards date D at 04:00Z on D+1 to every user that exists then. |
+| `dateAwardUsers` | `api/_lib/badgeEval.js:207` |  |
+| `deleteR2Images` | `api/_lib/core.js:490` | ── R2 image deletion helper (fire-and-forget safe) ────────────────────────── Deletes one or more R2-hosted proof images. Never throws to the caller. |
 | `depersonalize` | `api/_routes/stats.js:238` | Strip the per-viewer tier_list fields so a payload is safe to SHARE. Both caches below need this: leaking one viewer's viewer_submitted/viewer_ranked to everyon |
 | `describeClaim` | `api/_routes/jeopardy.js:115` | Current state of one square, enriched for the client — the payload a 409 sends back so the loser's tile can show who actually holds it. |
-| `discordDefaultAvatar` | `api/_lib/core.js:642` |  |
+| `discordDefaultAvatar` | `api/_lib/core.js:649` |  |
 | `enrichMembers` | `api/_routes/jeopardy.js:33` |  |
-| `enrichUsersWithTwitchPfp` | `api/_lib/core.js:1794` |  |
-| `enrichWithBadgeSlots` | `api/_lib/core.js:878` | Batch-fetches badge slots 1–3 for a list of users and attaches them as badge_slots[] |
+| `enrichUsersWithTwitchPfp` | `api/_lib/core.js:1801` |  |
+| `enrichWithBadgeSlots` | `api/_lib/core.js:885` | Batch-fetches badge slots 1–3 for a list of users and attaches them as badge_slots[] |
 | `fail` | `api/_routes/badgeBacklog.js:45` |  |
-| `fetchDiscordUser` | `api/_lib/core.js:649` |  |
+| `fetchDiscordUser` | `api/_lib/core.js:656` |  |
 | `fetchPoolIds` | `api/_routes/stats.js:211` | ── Closed-month stats cache ──────────────────────────────────────────────── A closed month's entries are immutable (nothing edits/deletes an approved entries r |
-| `fetchTierSubmissions` | `api/_lib/core.js:1127` | Single read path for tier list rows. Always returns rows normalised to the post-migration shape (`mode` defaulted to 'standard') so callers never branch on the  |
+| `fetchTierSubmissions` | `api/_lib/core.js:1134` | Single read path for tier list rows. Always returns rows normalised to the post-migration shape (`mode` defaulted to 'standard') so callers never branch on the  |
 | `fetchTwitchLiveMap` | `api/_routes/leaderboard.js:22` | Query Twitch Helix for who is currently live among `usernames` (lowercased twitch logins). Returns { login: true } for live streamers. Never throws — a Twitch o |
-| `fetchTwitchPfp` | `api/_lib/core.js:659` |  |
+| `fetchTwitchPfp` | `api/_lib/core.js:666` |  |
 | `finalizeLobby` | `api/_routes/jeopardy.js:81` | Shared teardown for "a lobby is done" — used by manual end/discard, timer expiry, and stale-lobby cleanup. Only writes a jeopardy_history row when the game actu |
-| `firstOfMonthResults` | `api/_lib/badgeEval.js:153` |  |
+| `firstOfMonthResults` | `api/_lib/badgeEval.js:167` |  |
 | `firstOfMonthWinner` | `api/_lib/badgeEval.js:117` | ── First catch of the month ────────────────────────────────────────────────── Who won month M's first catch, and is it settled? Submission clock: a catch's tim |
-| `firstOfSpeciesHolders` | `api/_lib/badgeEval.js:182` | Users holding the settled first catch of (month, pokemon) in any mode. |
+| `firstOfSpeciesHolders` | `api/_lib/badgeEval.js:196` | Users holding the settled first catch of (month, pokemon) in any mode. |
 | `firstOfSpeciesMode` | `api/_badgeRegistry.js:219` | check_qualifier → mode (blank / unknown = any). |
-| `flattenTierBuckets` | `api/_lib/core.js:1113` | `tiers` is stored as buckets — { tier_code: [pokemon_id, ...] } — so within-tier order survives (arrays preserve position; a { id: tier } map can't, since JS/JS |
-| `forgetData` | `api/_lib/badgeEval.js:605` | Drop the bulk memo — after a publish or a clock change, the next read is fresh. |
+| `flattenTierBuckets` | `api/_lib/core.js:1120` | `tiers` is stored as buckets — { tier_code: [pokemon_id, ...] } — so within-tier order survives (arrays preserve position; a { id: tier } map can't, since JS/JS |
+| `forgetData` | `api/_lib/badgeEval.js:619` | Drop the bulk memo — after a publish or a clock change, the next read is fresh. |
 | `gamesCountFor` | `api/_badgeRegistry.js:681` | games_count: distinct games with at least one approved entry in that mode. |
 | `generateBoardCode` | `api/_routes/jeopardy.js:26` |  |
-| `generateJeopardyPool` | `api/_lib/core.js:1746` |  |
-| `generateNewPoolForMonth` | `api/_lib/core.js:1483` | Helper: Generate a completely new pool for a month (deletes old, generates new) |
-| `getActiveMonth` | `api/_lib/core.js:745` | Helper function to get active month ID based on current date (with optional time offset for moderators) Returns the full active month record { id, month_year_di |
-| `getActiveMonthId` | `api/_lib/core.js:807` | Convenience wrapper for callers that only need the month ID |
-| `getAuthenticatedUserId` | `api/_lib/core.js:720` | Helper function to get authenticated user ID |
-| `getDexTotals` | `api/_lib/core.js:961` |  |
-| `getShinyPokemon` | `api/_lib/core.js:1034` | Returns every shiny_available row, FROZEN. Callers filter and map freely (both are non-mutating), but must never write to a row -- these objects are shared by e |
-| `getTierListSchema` | `api/_lib/core.js:1092` |  |
-| `getTwitchToken` | `api/_lib/core.js:814` | Fetch (or return cached) Twitch client-credentials access token. The token is valid ~60 days; we cache it until 1 hour before expiry. |
-| `getUserStats` | `api/_lib/core.js:939` | ── tier_list_submissions access ───────────────────────────────────────────── `mode` is added by migration 20260802180000, which the deployer applies by hand, s |
+| `generateJeopardyPool` | `api/_lib/core.js:1753` |  |
+| `generateNewPoolForMonth` | `api/_lib/core.js:1490` | Helper: Generate a completely new pool for a month (deletes old, generates new) |
+| `getActiveMonth` | `api/_lib/core.js:752` | Helper function to get active month ID based on current date (with optional time offset for moderators) Returns the full active month record { id, month_year_di |
+| `getActiveMonthId` | `api/_lib/core.js:814` | Convenience wrapper for callers that only need the month ID |
+| `getAuthenticatedUserId` | `api/_lib/core.js:727` | Helper function to get authenticated user ID |
+| `getDexTotals` | `api/_lib/core.js:968` |  |
+| `getShinyPokemon` | `api/_lib/core.js:1041` | Returns every shiny_available row, FROZEN. Callers filter and map freely (both are non-mutating), but must never write to a row -- these objects are shared by e |
+| `getTierListSchema` | `api/_lib/core.js:1099` |  |
+| `getTwitchToken` | `api/_lib/core.js:821` | Fetch (or return cached) Twitch client-credentials access token. The token is valid ~60 days; we cache it until 1 hour before expiry. |
+| `getUserStats` | `api/_lib/core.js:946` | ── tier_list_submissions access ───────────────────────────────────────────── `mode` is added by migration 20260802180000, which the deployer applies by hand, s |
 | `groupBy` | `api/_lib/badgeEval.js:85` |  |
-| `hasTag` | `api/_lib/core.js:1070` | ── Board tags ────────────────────────────────────────────────────────────── The ONE list of board-balancing tags (legendary, starter, pla, ...): rows in `board |
-| `hydrateJeopardyClaims` | `api/_lib/core.js:1817` |  |
-| `hydrateJeopardyTiles` | `api/_lib/core.js:1778` |  |
+| `hasTag` | `api/_lib/core.js:1077` | ── Board tags ────────────────────────────────────────────────────────────── The ONE list of board-balancing tags (legendary, starter, pla, ...): rows in `board |
+| `hydrateJeopardyClaims` | `api/_lib/core.js:1824` |  |
+| `hydrateJeopardyTiles` | `api/_lib/core.js:1785` |  |
 | `isCompleteTierList` | `api/_routes/stats.js:58` | A tier list only counts once every mon on the board is ranked. A partial list is a half-formed opinion — letting one through would skew the modal tier and the c |
-| `isCompleteTiers` | `api/_lib/core.js:1150` |  |
-| `isModerator` | `api/_lib/core.js:854` | Whether a user is a moderator, cached for MODERATOR_CACHE_TTL. Replaces the inline `select from moderators where id = userId` check duplicated across route modu |
-| `isOwner` | `api/_lib/core.js:867` |  |
+| `isCompleteTiers` | `api/_lib/core.js:1157` |  |
+| `isModerator` | `api/_lib/core.js:861` | Whether a user is a moderator, cached for MODERATOR_CACHE_TTL. Replaces the inline `select from moderators where id = userId` check duplicated across route modu |
+| `isOwner` | `api/_lib/core.js:874` |  |
 | `isRealImage` | `api/_lib/core.js:82` |  |
 | `isTierListLocked` | `api/_routes/tierList.js:100` |  |
-| `loadBoardTags` | `api/_lib/core.js:1072` |  |
+| `loadBoardTags` | `api/_lib/core.js:1079` |  |
 | `loadBonusRows` | `api/_lib/collectionBonus.js:25` |  |
 | `loadClocks` | `api/_lib/badgeEval.js:97` |  |
-| `loadData` | `api/_lib/badgeEval.js:378` | loadData(supabase, trigger, { userIds?, fresh? }) userIds → scoped to those users, never memoised (award paths). fresh   → bypass the bulk memo (publish / backf |
+| `loadData` | `api/_lib/badgeEval.js:392` | loadData(supabase, trigger, { userIds?, fresh? }) userIds → scoped to those users, never memoised (award paths). fresh   → bypass the bulk memo (publish / backf |
 | `loadFirstOfMonthData` | `api/_lib/badgeEval.js:137` | Loads what firstOfMonthWinner needs for the given months (all when omitted). |
-| `loadFirstOfSpecies` | `api/_lib/badgeEval.js:165` | ── First of species in a month ──────────────────────────────────────────────── Always site-wide: whether a hunter holds a mon's first catch depends on everyone |
+| `loadFirstOfSpecies` | `api/_lib/badgeEval.js:179` | ── First of species in a month ──────────────────────────────────────────────── Always site-wide: whether a hunter holds a mon's first catch depends on everyone |
 | `loadMods` | `api/_routes/badgeBacklog.js:66` |  |
 | `loadPool` | `api/_routes/tierList.js:37` | Pool ids for a month, plus the display records the client needs for PokemonImage. POKEMON_IMAGE_FIELDS is mandatory here — without the gender/form columns gende |
 | `loadProposal` | `api/_routes/badgeBacklog.js:82` |  |
 | `loadTiers` | `api/_routes/badgeBacklog.js:89` |  |
 | `mainProofShots` | `api/_routes/upload.js:26` | Pairs the main proof shots (slots file/file2/file3) with the labels the upload form showed for each slot, then drops empty slots from both together so the array |
-| `metricFor` | `api/_lib/badgeEval.js:454` | ── Metric per check_type (simulator distribution) ────────────────────────────── direction: 'gte' — earned when metric >= threshold            'lte' — earned wh |
+| `metricFor` | `api/_lib/badgeEval.js:468` | ── Metric per check_type (simulator distribution) ────────────────────────────── direction: 'gte' — earned when metric >= threshold            'lte' — earned wh |
 | `modalTierByMon` | `api/_routes/stats.js:64` |  |
 | `modeQualifier` | `api/_routes/badgeBacklog.js:152` |  |
 | `modeSimsFor` | `api/_routes/badgeBacklog.js:160` | Earn counts for each distinct tier mode that differs from the proposal's own. |
 | `nowForMonth` | `api/_lib/core.js:168` |  |
+| `onePerHunter` | `api/_lib/badgeEval.js:157` | Once per hunter: a hunter's earliest settled win keeps the badge; any later month they would win is BLOCKED and goes to nobody (it does not fall through to the  |
 | `parseApprovedQualifier` | `api/_badgeRegistry.js:665` | approved_count's qualifier: "<mode>[:<game_key>,...]", mode = any \| standard \| restricted. null / '' / 'any' is every distinct species approved (the original  |
 | `parseCollectionQualifier` | `api/_badgeRegistry.js:139` |  |
 | `parseMode` | `api/_routes/tierList.js:29` |  |
 | `parseThreshold` | `api/_routes/badgeBacklog.js:102` |  |
-| `periodMetric` | `api/_lib/badgeEval.js:429` |  |
-| `periodOf` | `api/_lib/badgeEval.js:411` |  |
-| `periodQualifiers` | `api/_lib/badgeEval.js:418` | Users who qualify for a period_end badge in ONE period at a threshold. |
-| `pickRandomPokemonForPosition` | `api/_lib/core.js:1311` | Helper: Pick a random eligible pokemon for a given position during reroll |
+| `periodMetric` | `api/_lib/badgeEval.js:443` |  |
+| `periodOf` | `api/_lib/badgeEval.js:425` |  |
+| `periodQualifiers` | `api/_lib/badgeEval.js:432` | Users who qualify for a period_end badge in ONE period at a threshold. |
+| `pickRandomPokemonForPosition` | `api/_lib/core.js:1318` | Helper: Pick a random eligible pokemon for a given position during reroll |
 | `pokeR2Url` | `api/_lib/core.js:127` |  |
 | `postBroadcast` | `api/_lib/core.js:208` | Supabase Realtime Broadcast helper — fire-and-forget, no WebSocket needed |
 | `preEvoChain` | `api/_routes/pokemon.js:27` | Earlier stages of `row`, earliest first, by walking evolves_from_id (set per row on the Game Manager). Stops at a parent outside the shiny roster, and at a cycl |
-| `processMonthEnd` | `api/_lib/core.js:533` |  |
-| `processPeriodEnd` | `api/_lib/core.js:517` | ── Period-end processors ───────────────────────────────────────────────────── Qualifiers come from badgeEval.periodQualifiers — the same counts and ranks the B |
-| `processSeasonEnd` | `api/_lib/core.js:534` |  |
-| `processYearEnd` | `api/_lib/core.js:535` |  |
+| `processMonthEnd` | `api/_lib/core.js:540` |  |
+| `processPeriodEnd` | `api/_lib/core.js:524` | ── Period-end processors ───────────────────────────────────────────────────── Qualifiers come from badgeEval.periodQualifiers — the same counts and ranks the B |
+| `processSeasonEnd` | `api/_lib/core.js:541` |  |
+| `processYearEnd` | `api/_lib/core.js:542` |  |
 | `profileSlugKey` | `api/_routes/users.js:19` | Profile URLs are /profile/<display name, whitespace runs -> '-'>. Two names with the same key share a URL, so the key is what lookup and the rename collision ch |
 | `progressFor` | `api/_routes/tierList.js:105` |  |
 | `proofObjectKey` | `api/_lib/core.js:112` | Build the R2 object key for a proof image.  The old shape was `approval/<userId>-<pokemonId>-<ts>-<slot>-<originalname>`, which put two things into a PUBLIC, un |
-| `rankedIdsIn` | `api/_lib/core.js:1149` | A tier list counts only once every mon on the board carries a tier. |
+| `rankedIdsIn` | `api/_lib/core.js:1156` | A tier list counts only once every mon on the board carries a tier. |
 | `rarity` | `api/_routes/stats.js:116` | Rarity tallies for "Most Unique Catch", scoped to whichever entries subset is being summarised. Deliberately NOT month-wide: in Restricted mode every other pane |
 | `readLiveStats` | `api/_routes/stats.js:270` |  |
-| `refreshAvatarFromProvider` | `api/_lib/core.js:599` | Looks up the user's linked OAuth identities, finds the best available avatar_url (prefers Discord, then Twitch, then Google), updates the users table, and retur |
-| `repairDiscordAvatar` | `api/_lib/core.js:672` | Returns { avatar_url, source } for the user whose stored avatar is this Discord id's, or null when no user has one. source: 'stored' \| 'discord' \| 'twitch' \| |
-| `repairDiscordAvatarMemo` | `api/_lib/core.js:708` | Memoised per Discord id so a page full of one dead avatar (or a client retry loop) costs one HEAD + one API call, not one per image element. |
+| `refreshAvatarFromProvider` | `api/_lib/core.js:606` | Looks up the user's linked OAuth identities, finds the best available avatar_url (prefers Discord, then Twitch, then Google), updates the users table, and retur |
+| `repairDiscordAvatar` | `api/_lib/core.js:679` | Returns { avatar_url, source } for the user whose stored avatar is this Discord id's, or null when no user has one. source: 'stored' \| 'discord' \| 'twitch' \| |
+| `repairDiscordAvatarMemo` | `api/_lib/core.js:715` | Memoised per Discord id so a page full of one dead avatar (or a client retry loop) costs one HEAD + one API call, not one per image element. |
 | `requireMod` | `api/_routes/badgeBacklog.js:47` |  |
 | `requireOpen` | `api/_routes/badgeBacklog.js:97` |  |
 | `requireOwner` | `api/_routes/badgeBacklog.js:54` |  |
 | `resolveGame` | `api/_lib/games.js:32` |  |
-| `resolveStatsMonth` | `api/_lib/core.js:903` | Resolve the month for these features: an explicit ?month_id, or the active month. |
+| `resolveStatsMonth` | `api/_lib/core.js:910` | Resolve the month for these features: an explicit ?month_id, or the active month. |
 | `rowValue` | `api/_routes/jeopardy.js:59` | Mirrors client claimPoints()/rowValue() (JeopardyRoom.jsx) so the history row's winner/points agree with what players saw on the standings panel. |
 | `safeContentType` | `api/_lib/core.js:60` | Content-Type to store, derived from our allowlist rather than trusted from the client. Falls back to a type browsers will never execute. |
 | `selectAll` | `api/_lib/badgeEval.js:75` |  |
 | `selectAllRows` | `api/_routes/stats.js:29` |  |
 | `send` | `api/_routes/badgeBacklog.js:60` |  |
-| `sendSSEToUser` | `api/_lib/core.js:544` |  |
+| `sendSSEToUser` | `api/_lib/core.js:551` |  |
 | `setTierCount` | `api/_routes/badgeBacklog.js:112` | Adds empty tiers at the end, or drops the last ones (never a published tier). |
-| `settleFirstOfMonth` | `api/_lib/core.js:388` | ── First catch of the month ────────────────────────────────────────────────── Awards every first_approval_month badge for monthId once the month's winner is SE |
-| `settleFirstOfSpecies` | `api/_lib/core.js:432` | ── First of species in a month ─────────────────────────────────────────────── first_of_species_count badges are ordinary approved-trigger badges (the approver  |
-| `shuffleArray` | `api/_lib/core.js:1301` |  |
-| `simulate` | `api/_lib/badgeEval.js:508` | simulate({ check_type, check_qualifier }, supabase) → { evaluable: false, reason } \| { evaluable: true, trigger, direction, fixed_at?, total_users, values: num |
+| `settleFirstOfMonth` | `api/_lib/core.js:389` | ── First catch of the month ────────────────────────────────────────────────── Awards every first_approval_month badge for monthId once the month's winner is SE |
+| `settleFirstOfSpecies` | `api/_lib/core.js:439` | ── First of species in a month ─────────────────────────────────────────────── first_of_species_count badges are ordinary approved-trigger badges (the approver  |
+| `shuffleArray` | `api/_lib/core.js:1308` |  |
+| `simulate` | `api/_lib/badgeEval.js:522` | simulate({ check_type, check_qualifier }, supabase) → { evaluable: false, reason } \| { evaluable: true, trigger, direction, fixed_at?, total_users, values: num |
 | `simulateCached` | `api/_routes/badgeBacklog.js:140` |  |
 | `slugify` | `api/_routes/badgeBacklog.js:99` |  |
 | `tierListLocksAt` | `api/_routes/tierList.js:94` |  |
 | `tierQualifier` | `api/_routes/badgeBacklog.js:131` | A tier flagged `bonus` (collection_complete only) publishes as '<slug>:bonus': % of the collection's bonus members caught in their bonus game. |
 | `toPrepRow` | `api/_routes/pokemon.js:38` |  |
-| `uploadBufferToR2` | `api/_lib/core.js:1169` | Upload a single multer file buffer to R2 and return its public URL. |
-| `uploadSupplementalProof` | `api/_lib/core.js:1265` | Uploads the optional evolution + extra proof files shared by both submission endpoints. Returns { proofUrl3, proofUrl4, extraImageUrls }. Throws on R2 error. |
+| `uploadBufferToR2` | `api/_lib/core.js:1176` | Upload a single multer file buffer to R2 and return its public URL. |
+| `uploadSupplementalProof` | `api/_lib/core.js:1272` | Uploads the optional evolution + extra proof files shared by both submission endpoints. Returns { proofUrl3, proofUrl4, extraImageUrls }. Throws on R2 error. |
 | `upsertCountdownBanner` | `api/_routes/internal.js:27` | Writes/refreshes the "month is ending" banner as a normal `banners` row, so it gets the same bar and dismiss button as every mod-authored banner for free. Idemp |
-| `urlLoads` | `api/_lib/core.js:638` |  |
+| `urlLoads` | `api/_lib/core.js:645` |  |
 | `usersBySlugKey` | `api/_routes/users.js:25` | Users whose display name maps to `key`. ilike narrows in SQL (each '-' may be a hyphen or whitespace in the stored name, so it becomes '%'); the exact key compa |
-| `validateApiKey` | `api/_lib/core.js:835` | Validate an API key (pb_xxx) and return its owner's user_id, or null if invalid. Updates last_used_at fire-and-forget. Result cached for 60s. |
+| `validateApiKey` | `api/_lib/core.js:842` | Validate an API key (pb_xxx) and return its owner's user_id, or null if invalid. Updates last_used_at fire-and-forget. Result cached for 60s. |
 | `wasKicked` | `api/_routes/jeopardy.js:107` | A kicked user is permanently shut out of that specific lobby — hidden from the list, blocked from direct-code access, blocked from rejoining — even if it's publ |

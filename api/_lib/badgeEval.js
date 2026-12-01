@@ -150,11 +150,25 @@ async function loadFirstOfMonthData(supabase, monthIds) {
   return { entries, pending, months: monthsRes.data || [], clock: clocks.first_of_month };
 }
 
+// Once per hunter: a hunter's earliest settled win keeps the badge; any later
+// month they would win is BLOCKED and goes to nobody (it does not fall through
+// to the next catcher). Needs every month in the list to be meaningful, so it is
+// a no-op on a single-month load — settleFirstOfMonth checks held badges instead.
+function onePerHunter(results) {
+  const won = new Set();
+  return results.map(r => {
+    if (r.status !== 'settled') return r;
+    if (won.has(r.user_id)) return { month_id: r.month_id, status: 'blocked', user_id: r.user_id };
+    won.add(r.user_id);
+    return r;
+  });
+}
+
 function firstOfMonthResults({ entries, pending, months, clock }) {
   const byMonth = groupBy(entries, 'month_id');
-  return months
+  return onePerHunter(months
     .map(m => ({ month_id: m.id, ...firstOfMonthWinner({ month: m, entries: byMonth.get(m.id) || [], pending, clock }) }))
-    .sort((a, b) => a.month_id - b.month_id);
+    .sort((a, b) => a.month_id - b.month_id));
 }
 
 // ── First of species in a month ────────────────────────────────────────────────

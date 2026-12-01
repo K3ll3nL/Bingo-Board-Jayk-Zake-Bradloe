@@ -384,7 +384,8 @@ async function announceBadges(userId, badges) {
 // is SETTLED (badgeEval.firstOfMonthWinner): on the submission clock that is
 // the earliest-submitted approved catch, and only once no earlier submission is
 // still pending. Called after every non-historical approve and reject. A badge
-// that already has a holder for this month is never touched. Never throws.
+// that already has a holder for this month is never touched, and a winner who
+// already holds the badge from another month is skipped (once per hunter). Never throws.
 async function settleFirstOfMonth(monthId) {
   try {
     if (monthId == null) return null;
@@ -402,7 +403,13 @@ async function settleFirstOfMonth(monthId) {
       .from('user_badges').select('badge_id')
       .eq('month_id', monthId).in('badge_id', badges.map(b => b.id));
     const heldIds = new Set((held || []).map(r => r.badge_id));
-    const toAward = badges.filter(b => !heldIds.has(b.id));
+    // Once per hunter: a winner who already holds a badge (from any month)
+    // doesn't get it again, and the month's badge goes to nobody.
+    const { data: winnerHeld } = await supabase
+      .from('user_badges').select('badge_id')
+      .eq('user_id', result.user_id).in('badge_id', badges.map(b => b.id));
+    const winnerHeldIds = new Set((winnerHeld || []).map(r => r.badge_id));
+    const toAward = badges.filter(b => !heldIds.has(b.id) && !winnerHeldIds.has(b.id));
     if (!toAward.length) return result;
 
     // (badge_id, month_id) is unique, so a concurrent settle loses cleanly.
